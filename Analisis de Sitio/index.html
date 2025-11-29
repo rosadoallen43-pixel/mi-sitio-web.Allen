@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AnimeLab - Aprendiendo HTML, CSS y JavaScript</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="fondo-gif"></div>
+  
+
+  <header class="site-header">
+    
+    <div class="container">
+      <h1 class="logo">AnimeLab</h1>
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Inicio</a></li>
+          <li><a href="#characters" class="nav-link">Personajes</a></li>
+          <li><a href="#gallery" class="nav-link">Galería</a></li>
+          <li><a href="#contact" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+      <button id="themeBtn" class="theme-btn" title="Cambiar tema">🌙</button>
+    </div>
+    
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <h2>Bienvenidos a AnimeLab</h2>
+      <p>Este sitio sirve para que los estudiantes evalúen la integración de <strong>HTML</strong>, <strong>CSS</strong> y <strong>JavaScript</strong>.</p>
+      <div class="quick-actions">
+        <button id="showHint" class="btn">Ver pista (JS)</button>
+        <button onclick="document.querySelector('#gallery').scrollIntoView({behavior:'smooth'})" class="btn">Ir a Galería</button>
+      </div>
+    </section>
+
+<section id="news" class="news-section">
+  <h2 class="section-title">Noticias</h2>
+
+  <div class="news-carousel">
+
+    <button class="carousel-btn left" id="newsPrev">❮</button>
+
+    <div class="news-track" id="newsTrack">
+
+      <article class="news-card">
+        <img src="assets/noticia1.jpg">
+        <h3>Nuevo Anime episodio</h3>
+        <span class="date">23 nov 2025</span>
+        <p>este somingo nuevo episodio de la franquisia.</p>
+        <button class="none" onclick="openNews(1)">Leer más</button>
+
+      </article>
+
+      <article class="news-card">
+        <img src="assets/noticia 2.webp">
+        <h3>Arco final</h3>
+        <span class="date">3 Mar 2025</span>
+        <p>El arco mas genial de boku no hero esta por comezar.</p>
+        <button class="none" onclick="openNews(2)">Leer más</button>
+      </article>
+
+      <article class="news-card">
+        <img src="assets/noticia 3.webp">
+        <h3>Nuevo Isekai</h3>
+        <span class="date">11 Mar 2025</span>
+        <p>Una comedia isekai muy esperada.</p>
+        <button class="none" onclick="openNews(3)">Leer más</button>
+      </article>
+
+    </div>
+
+    <button class="carousel-btn right" id="newsNext">❯</button>
+
+  </div>
+</section>
+
+   
+
+    
+
+    <section id="characters" class="container cards">
+      <h3>Personajes destacados</h3>
+      <div class="card-grid">
+        <article class="card">
+          <img class="dev" src="assets/imagen.jpg" alt="">
+          <div class="avatar" aria-hidden="true"></div>
+          <h4>Sakura</h4>
+          <p>Estudiante ninja con habilidades de poda elemental.</p>
+          <button class="btn btn-outline" onclick="showProfile('Sakura')">Ver Perfil</button>
+        </article>
+
+        <article class="card">
+          <img class="dev" src="assets/sustituto.jpg" alt="">
+          <div class="avatar avatar-2" aria-hidden="true"></div>
+          <h4>Ryu</h4>
+          <p>Piloto de mecha, experto en tácticas defensivas.</p>
+          <button class="btn btn-outline" onclick="showProfile('Ryu')">Ver Perfil</button>
+        </article>
+
+        <article class="card">
+          <img class="dev" src="assets/Luna_.webp" alt="">
+          <div class="avatar avatar-3" aria-hidden="true"></div>
+          <h4>Luna</h4>
+          <p>Astrónoma y hechicera: domina la gravedad.</p>
+          <button class="btn btn-outline" onclick="showProfile('Luna')">Ver Perfil</button>
+        </article>
+
+        <article class="card">
+          <img  class="dev"   src="assets/Zoro_.webp" alt="">
+          <div class="avatar avatar-4" aria-hidden="true"></div>
+          <h4>zoro</h4>
+          
+          <p>espadachin: mano derecha del futuro rey de los piratas.</p>
+          <button class="btn btn-outline" onclick="showProfile('zoro')">Ver Perfil</button>
+        </article>
+        
+      </div>
+    </section>
+    <!-- apartado de galeria  -->
+
+
+    <section id="gallery" class="container">
+      <h3>Galería</h3>
+      <p>Haz click en cualquier "tarjeta" para abrir una vista más grande.</p>
+      <div class="gallery-grid">
+
+
+        <figure class="thumb" onclick="openLightbox('assets/imagen.jpg')">
+          <img class="efecto"  src="assets/imagen.jpg" alt="Ilustración 1" />
+          <figcaption class="home2">zakura </figcaption>
+        </figure>
+
+
+        <figure class="thumb" onclick="openLightbox('assets/sustituto.jpg')">
+          <img class="efecto"  src="assets/sustituto.jpg" alt="Ilustración 2" />
+          <figcaption class="home2">Ryu </figcaption>
+        </figure>
+
+
+        <figure class="thumb" onclick="openLightbox('assets/Luna_.webp')">
+          <img class="efecto" src="assets/Luna_.webp" alt="Ilustración 3" />
+          <figcaption class="home2">Luna </figcaption>
+        </figure>
+
+
+
+        <figure class="thumb" onclick="openLightbox('assets/Zoro_.webp')">
+          <img class="efecto" src="assets/Zoro_.webp" alt="">
+          <figcaption class="home2">zoro </figcaption>
+        </figure>
+
+
+
+        <figure class="thumb" onclick="openLightbox('assets/goku.avif')">
+          <img class="efecto" src="assets/goku.avif" alt="">
+          <figcaption class="home2">goku</figcaption>
+        </figure>
+
+
+
+        <figure class="thumb" onclick="openLightbox('assets/nami.jpg')">
+          <img class="efecto" src="assets/nami.jpg" alt="">
+          <figcaption class="home2">nami </figcaption>
+        </figure>
+
+
+
+        <figure class="thumb" onclick="openLightbox('assets/yam2.jpg')">
+          <img class="efecto" src="assets/yam2.jpg" alt="">
+          <figcaption class="home2">yamada </figcaption>
+        </figure>
+
+
+      </div>
+    </section>
+    <!-- apartado de galeria extra -->
+
+<!-- formulario -->
+    <section id="contact" class="container">
+  <h3>Contacto</h3>
+
+  <form id="contactForm" class="form">
+    <label class="curi">Nombre
+      <input type="text" name="name" id="name"  />
+    </label>
+
+    <label class="curi">Correo
+      <input type="email" id="email"  
+             oninvalid="this.setCustomValidity('Por favor ingresa un correo válido')" 
+             oninput="this.setCustomValidity('')">
+    </label>
+
+    <label>Mensaje
+      <textarea name="message" id="message" rows="4"></textarea>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Enviar</button>
+      <button type="reset" class="btn btn-outline">Limpiar</button>
+    </div>
+  </form>
+
+  <!-- ⭐ Mensaje dinámico de éxito / error -->
+  <p id="formMsg" class="form-msg"></p>
+
+</section>
+
+  <footer class="site-footer container">
+    <p>AnimeLab • Proyecto educativo — HTML • CSS • JavaScript</p>
+    <p class="small">Abre el proyecto en Visual Studio Code para editar los archivos en /css, /js y /assets.</p>
+
+    <div class="pie-contenedor">
+        <p>© <span id="anio"></span> Mi Sitio Web</p>
+
+        <div class="redes">
+    <a href="https://www.instagram.com" target="_blank">
+        <img src="assets/ints.png" class="icono-red" alt=""> Instagram
+    </a>
+
+    <a href="https://www.youtube.com" target="_blank">
+        <img src="assets/yutu.png" class="icono-red" alt=""> YouTube
+    </a>
+
+    <a href="https://www.facebook.com" target="_blank">
+        <img src="assets/face.png" class="icono-red" alt=""> Facebook
+    </a>
+
+    <a href="https://www.twitter.com" target="_blank">
+        <img src="assets/x.png" class="icono-red" alt=""> Twitter
+    </a>
+</div>
+    </div>
+    <button id="creditsBtn" class="btn btn-outline">Créditos</button>
+</footer>
+
+<!-- Librería FontAwesome -->
+<script src="https://kit.fontawesome.com/a2e0e9c6e5.js" crossorigin="anonymous"></script>
+
+  
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <img id="lightboxImg" alt="Vista ampliada" />
+  </div>
+
+
+ <div id="profileModal" class="profile-modal">
+  <div class="profile-content">
+    <button class="close-btn" onclick="closeProfile()">✖</button>
+
+    <img id="profileImg" class="profile-img" alt="Imagen del personaje">
+
+    <h2 id="profileName"></h2>
+    <p id="profileDesc"></p>
+    <p id="profileExtra"></p>
+  </div>
+</div>
+
+
+<!-- Modal Noticias -->
+<div id="newsModal" class="profile-modal">
+  <div class="profile-content">
+    <button class="close-btn" onclick="closeNewsModal()">✖</button>
+
+    <h2 id="newsTitle"></h2>
+    <p id="newsDate"></p>
+
+    <img id="newsImg" class="profile-img"
+         style="border-radius:10px; width:100%; max-height:220px; object-fit:cover;">
+
+    <p id="newsDesc"></p>
+  </div>
+</div>
+
+
+
+
+
+<div class="music-player">
+  <button id="btnMusica" class="btn-musica">🔊</button>
+
+  <div class="controles-musica">
+    <button id="playBtn">▶️</button>
+    <button id="pauseBtn">⏸️</button>
+    <button id="muteBtn">🔇</button>
+
+    <input type="range" id="volumen" min="0" max="1" step="0.05" value="1">
+  </div>
+
+  <audio id="audioAnime" src="audio/WhatsApp Audio 2025-11-21 at 19.04.25.mpeg"></audio>
+</div>
+
+  <script src="js/main.js"></script>
+  
+</body>
+
+
+<!-- Librería de iconos -->
+<script src="https://kit.fontawesome.com/a2e0e9c6e5.js" crossorigin="anonymous"></script>
+
+</html>
